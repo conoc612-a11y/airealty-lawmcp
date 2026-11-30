@@ -18,6 +18,7 @@ import { invalid, LawError } from "../errors.js";
 import { mergeCache, cacheState } from "../envelope.js";
 import legal_calc from "./legal_calc.js";
 import caseno_verify from "./caseno_verify.js";
+import labor_assist from "./labor_assist.js";
 import case_search from "./case_search.js";
 
 const catalog = (summary, tags, example) => ({ summary, tags, example });
@@ -323,4 +324,4 @@ export const article_with_cases = defineTool({
   },
 });
 
-export const CATALOG_TOOLS = [term_lookup, abbreviation_list, change_feed, jo_code, article_refs, link_build, precedent_similar, ordinance_link, admin_rule_diff, semantic_article_search, english_statute, article_with_cases, legal_calc, caseno_verify, case_search];
+export const CATALOG_TOOLS = [term_lookup, abbreviation_list, change_feed, jo_code, article_refs, link_build, precedent_similar, ordinance_link, admin_rule_diff, semantic_article_search, english_statute, article_with_cases, legal_calc, caseno_verify, case_search, labor_assist];

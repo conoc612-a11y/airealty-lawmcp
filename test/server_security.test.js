@@ -42,15 +42,15 @@ test("HTTP: GET/DELETE 405(+Allow), 잘못된 경로 404, GET 후 POST 200, heal
   assert.equal((await post({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }, { origin: "http://localhost:3000" })).status, 200);
 });
 
-test("tools/list ≤ 13KB · 코어 12 · 카탈로그 15 · 이전 서버 이름과 교집합 0", () => {
+test("tools/list ≤ 13KB · 코어 12 · 카탈로그 16 · 이전 서버 이름과 교집합 0", () => {
   assert.ok(TOOL_LIST_BYTES <= 13 * 1024, `${TOOL_LIST_BYTES}B`);
-  assert.equal(CORE_TOOLS.length, 12); assert.equal(CATALOG_TOOLS.length, 15);
+  assert.equal(CORE_TOOLS.length, 12); assert.equal(CATALOG_TOOLS.length, 16);
   const p = join(here, "..", "forbidden_tool_names.txt");
   if (existsSync(p)) { const forbidden = new Set(readFileSync(p, "utf8").split(/\r?\n/).map((s) => s.trim()).filter(Boolean)); assert.equal(forbidden.size, 104); for (const t of [...CORE_TOOLS, ...CATALOG_TOOLS]) assert.ok(!forbidden.has(t.name), t.name); }
 });
 
 test("toolbox: list/describe/call, 코어 이름 call 거부, 스키마 위반 INVALID_INPUT, list p50 ≤ 5ms", async () => {
-  const l = await toolbox.invoke({ action: "list" }); assert.equal(l.ok, true); assert.equal(l.items.length, 15);
+  const l = await toolbox.invoke({ action: "list" }); assert.equal(l.ok, true); assert.equal(l.items.length, 16);
   const q = await toolbox.invoke({ action: "list", query: "조문코드 변환" }); assert.equal(q.items[0].name, "jo_code");
   const d = await toolbox.invoke({ action: "describe", name: "jo_code" }); assert.ok(d.items[0].inputSchema.properties.input);
   const c = await toolbox.invoke({ action: "call", name: "jo_code", args: { input: "제38조의2" } }); assert.equal(c.items[0].code, "003802");

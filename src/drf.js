@@ -23,7 +23,7 @@ export const settings = {
 // ── 토큰 버킷(프로세스 내) ──
 const bucket = { tokens: settings.burst, last: Date.now() };
 function takeTokenLocal(now) {
-  const elapsed = (now - bucket.last) / 1000;
+  const elapsed = Math.max(0, (now - bucket.last) / 1000);
   bucket.tokens = Math.min(settings.burst, bucket.tokens + elapsed * settings.ratePerSec);
   bucket.last = now;
   if (bucket.tokens >= 1) { bucket.tokens -= 1; return 0; }
@@ -48,7 +48,7 @@ function peekTokens(now) {
     let st = null; try { st = JSON.parse(readFileSync(settings.bucketFile, "utf8")); } catch { return settings.burst; }
     return Math.min(settings.burst, (st.tokens ?? settings.burst) + Math.max(0, (now - (st.last || now)) / 1000) * settings.ratePerSec);
   }
-  return Math.min(settings.burst, bucket.tokens + ((now - bucket.last) / 1000) * settings.ratePerSec);
+  return Math.min(settings.burst, bucket.tokens + Math.max(0, (now - bucket.last) / 1000) * settings.ratePerSec);
 }
 // ── 백그라운드 양보: 사용자(전경) 요청이 하나라도 진행·대기 중이거나 버킷 여유가 2 토큰 미만이면 기다린다 ──
 let foreground = 0;

@@ -94,7 +94,7 @@ claude mcp list
 | 계약서 특약 점검, 업무별 자료를 단계별로 조사 | `contract_risk_scan`, `research_run` |
 | 기간·이자 계산, 사건번호 점검, 사무소 문서 검색 등 보조 도구 사용 | `toolbox`에서 `list`로 찾고 `describe`로 입력을 확인한 뒤 `call`로 실행 |
 
-연결 직후 AI에 노출되는 핵심 도구는 **12개**, 필요할 때 꺼내 쓰는 보조 도구는 **15개**입니다. 보조 도구로는 사실관계가 비슷한 판례 찾기(`precedent_similar`), 조문과 관련 판례 함께 읽기(`article_with_cases`), 연계 조례 찾기(`ordinance_link`), 최근 공포·개정 법령 확인(`change_feed`)도 가능합니다.
+연결 직후 AI에 노출되는 핵심 도구는 **12개**, 필요할 때 꺼내 쓰는 보조 도구는 **16개**입니다. 보조 도구로는 사실관계가 비슷한 판례 찾기(`precedent_similar`), 조문과 관련 판례 함께 읽기(`article_with_cases`), 연계 조례 찾기(`ordinance_link`), 최근 공포·개정 법령 확인(`change_feed`), 노동법 조문·연차 판례·상담(`labor_assist`)도 가능합니다.
 
 `contract_risk_scan`에는 200자 이상의 계약서 본문을 입력합니다. `legal_calc`로 만료일을 계산할 때는 초일 산입 여부와 휴일 처리 조건을, 이자를 계산할 때는 원금·기간·적용 이율을 확인합니다. 내장 공휴일표 범위는 2025~2027년이며 추가 휴일은 `extraHolidays`로 지정할 수 있습니다.
 
@@ -115,3 +115,7 @@ npm run http             # 기본 주소 127.0.0.1:3457, MCP 경로 /mcp
 제품 범위와 기능별 검수 기준은 PRD에 정리했습니다. [PRD 읽기](PRD.md)
 
 서버 소스는 MIT 라이선스로 배포합니다. 조회한 법령·판례 등은 각 결과의 원문 출처와 제공기관의 이용조건을 확인하세요. [소스 라이선스](https://github.com/conoc612-a11y/airealty-lawmcp/blob/main/LICENSE) · [법제처 국가법령정보 공동활용](https://open.law.go.kr)
+
+## 노동법 상담과 로컬 스킬
+
+원격 MCP에서는 `toolbox`로 `labor_assist`를 호출합니다. 이 저장소를 내려받아 `npm ci`를 실행하면 `npm run labor -- serve`로 로컬 웹 화면을 열 수 있습니다. [스킬 사용법](skills/airealty-law/SKILL.md)을 참고하세요. 스킬을 다른 위치에 설치할 때는 `AIREALTY_LAW_ROOT`에 이 저장소의 절대 경로를 지정하세요.

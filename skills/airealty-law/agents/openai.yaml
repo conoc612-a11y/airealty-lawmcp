@@ -1,0 +1,4 @@
+interface:
+  display_name: "AIRealty Law"
+  short_description: "이 PC에서 대한민국 법령의 기준일별 조문과 판례 원문 조회"
+  default_prompt: "$airealty-law로 건축법 제19조 현행 조문과 관련 판례를 찾아줘."

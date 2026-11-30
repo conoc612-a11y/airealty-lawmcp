@@ -162,3 +162,27 @@ cd airealty-lawmcp && git pull && npm install
 
 운영자: conoc612@gmail.com (토큰 발급·재발급·폐기, 오류 신고)
 소스·이슈: https://github.com/conoc612-a11y/airealty-lawmcp
+
+## 노동법 상담
+
+`npm run labor -- serve`를 mcp 폴더에서 실행한 뒤 표시된 로컬 주소를 엽니다. 근로기준법 제2·11·18·36·60·61·62조와 저장된 판례는 인터넷 없이 사용할 수 있습니다. 법령해석례는 법제처 API에 연결합니다.
+
+| 목적 | 명령 |
+|---|---|
+| 조문 질문 | `node tools/labor.js qa "근로기준법 제60조"` |
+| 판례 검색 및 원문 | `node tools/labor.js cases "연차유급휴가"`, `node tools/labor.js case "2021다227100"` |
+| 상담 시작 | `node tools/labor.js consult "연차 상담"` |
+| 해석례 검색 및 원문 | `node tools/labor.js interpretations "근로기준법"`, `node tools/labor.js interpretation "해석례ID"` |
+| 법제처 자료 갱신 | `npm run labor:refresh` |
+
+상담 결과의 missing 필드에 해당하는 사실을 확인한 후 다시 요청합니다. facts의 months는 근속 개월 수, attendance는 출근율(%), leave는 휴직·휴가 상황, workers는 상시근로자 수, hours는 4주 평균 1주 소정근로시간입니다. fullMonths는 개근한 달 수이며 employedAfterYear는 1년 근무를 마친 다음 날 재직 여부입니다. 웹 화면에서는 입력란을 사용합니다.
+
+```sh
+node tools/labor.js consult "연차 상담" --facts '{"months":24,"attendance":95,"leave":"없음","workers":10,"hours":40}'
+```
+
+MCP의 toolbox에 `{"action":"call","name":"labor_assist","args":{"mode":"qa","query":"제60조"}}`를 전달합니다. CLI와 같은 mode, query, facts를 지원합니다. 노동법 스킬에서는 `node scripts/law.mjs labor` 뒤에 CLI와 같은 인자를 사용합니다.
+
+법령 결과의 provenance에 기준일, 시행일, 법령판 번호 및 수집 시각이 있습니다. 판례는 full_text_verified(공식 전문 확인), sections_only(일부 섹션 확인), metadata_only(목록 서지정보만 확인)로 표시됩니다. 검색 결과는 발췌이며 case 명령으로 저장된 전문을 열 수 있습니다. 공식 법령정보와 판례 변경분은 법제처 API 키 openlaw_API_KEY가 설정된 환경에서 자료 갱신 후 서버를 다시 실행하면 반영됩니다.
+
+CLI의 --model 또는 웹의 OpenAI 선택란을 켜면 질문과 상담 결과 및 근거를 OpenAI에 전송합니다. OPENAI_API_KEY가 필요하고 LABOR_OPENAI_MODEL로 기본 gpt-4.1-mini를 변경할 수 있습니다. 문장별 근거 번호와 원문 인용을 검사하며 호출·검증 실패 시 기본 답변을 제공합니다. 인용 검사는 문장 해석의 법률적 타당성을 판정하지 않습니다.
